@@ -31,13 +31,11 @@ pip install -U scikit-image python-bidi pandas nltk
 | `best_accuracy.pth` | โมเดลอ่านป้ายทะเบียน | **ได้จากการ train** อยู่ใน `trainer/saved_models/th_plate/` |
 | `craft_mlt_25k.pth` | หากรอบข้อความในรูป | EasyOCR ดาวน์โหลดเองครั้งแรก ไว้ที่ `~/.EasyOCR/model/` |
 
-โมเดลไม่ได้เก็บใน git คนที่ clone ไปต้องดาวน์โหลด `english_g2.pth` ก่อน train:
+โมเดลป้ายทะเบียน `best_accuracy.pth` อยู่ใน git แล้ว (อ่านถูก 57.7% บนรูปสังเคราะห์) clone แล้วรัน `python3 export_model.py` ใช้ได้เลย ส่วน `english_g2.pth` ไม่ได้เก็บใน git คนที่ clone ไปต้องดาวน์โหลด `english_g2.pth` ก่อน train:
 ```bash
 curl -L -o english_g2.zip https://github.com/JaidedAI/EasyOCR/releases/download/v1.3/english_g2.zip
 unzip english_g2.zip -d trainer/saved_models && rm english_g2.zip
 ```
-ถ้าจะใช้โมเดลป้ายทะเบียนโดยไม่ train เอง ต้องขอไฟล์ `best_accuracy.pth` จากคนที่ train แล้ว
-
 ## export โมเดล
 ```bash
 python3 export_model.py

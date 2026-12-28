@@ -25,4 +25,4 @@ grep -A2 '^\[' saved_models/th_plate/log_train.txt | tail -3
 
 ## ข้อควรระวัง
 - การ train ใหม่จะ**เขียนทับ** `best_*.pth` ถ้าอยากเก็บ ให้ copy ออกไปหรือเปลี่ยน `experiment_name` ก่อน
-- ไฟล์ `.pth` และโฟลเดอร์ย่อยไม่ได้เก็บใน git ต้องสำรองเอง
+- ใน git มีเฉพาะ `th_plate/best_accuracy.pth` ไฟล์อื่นในโฟลเดอร์ย่อยและ `english_g2.pth` ไม่ได้เก็บ
